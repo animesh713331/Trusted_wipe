@@ -1,0 +1,36 @@
+{
+  "name": "secure-wipe-gui",
+  "version": "1.0.0",
+  "description": "A secure data wiping and certification tool prototype.",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder"
+  },
+  "keywords": [],
+  "author": "Animesh Kumar Singh",
+  "license": "ISC",
+  "dependencies": {
+    "jspdf": "^2.5.1",
+    "jspdf-autotable": "^3.8.2"
+  },
+  "devDependencies": {
+    "electron-builder": "^24.9.1"
+  },
+  "build": {
+    "appId": "com.trustedwipe.app",
+    "productName": "TrustedWipe",
+    "files": [
+      "main.js",
+      "preload.js",
+      "index.html",
+      "style.css",
+      "renderer.js",
+      "jspdf.umd.min.js",
+      "jspdf.plugin.autotable.js"
+    ],
+    "win": {
+  "target": "nsis"
+}
+  }
+}

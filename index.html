@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="style.css">
+    <title>Trusted Wipe & Certification</title>
+</head>
+<body>
+    <div id="toast-container"></div>
+    <div class="container">
+        <nav class="main-nav">
+            <h2 class="app-title">🛡️ TrustedWipe</h2>
+            <a href="#" class="nav-link active" data-target="wipe-container">✅ Wipe</a>
+            <a href="#" class="nav-link" data-target="verify-container">🔍 Verify</a>
+            <a href="#" class="nav-link" data-target="settings-container">⚙️ Settings</a>
+        </nav>
+
+        <main class="content">
+            <div id="wipe-container" class="view active">
+                <div id="selection-screen" class="screen active">
+                    <header><h1>Select a Drive</h1><p>Choose a drive to securely and permanently erase.</p></header>
+                    <div id="drive-list"><div class="empty-state">Scanning for drives...</div></div>
+                    <button id="start-wipe-btn" class="btn btn-danger" disabled>🗑️ Securely Wipe Drive</button>
+                </div>
+                <div id="progress-screen" class="screen">
+                    <h2>Wiping <span id="wiping-drive-name"></span>...</h2>
+                    <p>This may take a while. Please do not close the app.</p>
+                    <div class="progress-bar-container"><div class="progress-bar" id="progress-bar"></div></div>
+                    <p id="progress-text">0%</p>
+                    <textarea id="log-output" readonly></textarea>
+                </div>
+                <div id="complete-screen" class="screen">
+                    <div class="icon-success">✔️</div>
+                    <h2>Wipe Complete!</h2>
+                    <p id="complete-message"></p>
+                    <button id="download-cert-btn" class="btn btn-primary">📥 Save Certificate</button>
+                    <button id="wipe-another-btn" class="btn btn-secondary">🔄 Wipe Another Drive</button>
+                </div>
+                <div id="error-screen" class="screen">
+                    <div class="icon-error">❌</div>
+                    <h2>Wipe Failed</h2>
+                    <p id="error-message"></p>
+                    <button id="back-to-selection-btn" class="btn btn-secondary">⬅️ Back to Selection</button>
+                </div>
+            </div>
+
+            <div id="verify-container" class="view">
+                <header><h1>Verify Certificate</h1><p>Load a certificate to verify its authenticity.</p></header>
+                <div class="placeholder" id="verify-placeholder">
+                    <p>Select a PDF certificate to begin verification.</p>
+                    <button id="select-cert-btn" class="btn btn-primary">📂 Select File</button>
+                </div>
+                <div id="verify-result" class="hidden">
+                    <h2 id="verify-status"></h2>
+                    <p id="verify-details"></p>
+                </div>
+            </div>
+
+            <div id="settings-container" class="view">
+                <header><h1>Settings</h1><p>Configure the application behavior.</p></header>
+                <div class="settings-list">
+                    <div class="setting-item">
+                        <label for="wipe-method">Default Wipe Method</label>
+                        <select id="wipe-method">
+                            <option value="quick">Quick (1 Pass)</option>
+                            <option value="dod">Secure (DoD 5220.22-M, 3 Passes)</option>
+                        </select>
+                    </div>
+                    <div class="setting-item">
+                        <label for="auto-save-logs-toggle">Save Logs Automatically</label>
+                        <label class="switch">
+                            <input type="checkbox" id="auto-save-logs-toggle">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="confirm-modal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="icon-error" style="margin-bottom: 0;">⚠️</div>
+            <h3>Confirmation Required</h3>
+            <p>This action is irreversible and will permanently destroy all data on <strong id="modal-drive-name"></strong>.</p>
+            <p>To proceed, please type the drive's name below:</p>
+            <input type="text" id="confirm-drive-name" placeholder="Type drive name here">
+            <div class="modal-buttons">
+                <button id="modal-cancel-btn" class="btn btn-secondary">Cancel</button>
+                <button id="modal-confirm-btn" class="btn btn-danger" disabled>Confirm & Wipe</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="./jspdf.umd.min.js"></script>
+    <script src="./jspdf.plugin.autotable.js"></script>
+    <script src="./renderer.js"></script>
+</body>
+</html>
