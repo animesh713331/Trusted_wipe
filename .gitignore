@@ -51,3 +51,4 @@ jspdf.umd.min.js
 jspdf.plugin.autotable.js
 
 /node_modules
+/dist
